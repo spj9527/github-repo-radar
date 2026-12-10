@@ -15,7 +15,7 @@ jobs:
         uses: astral-sh/setup-uv@v5
 
       - name: 官方规范校验（skills-ref）
-        run: uvx --from skills-ref agentskills validate .
+        run: uvx --from skills-ref agentskills validate "$PWD"
 
       - name: 零依赖自检脚本
         run: python3 scripts/validate_skill.py .
