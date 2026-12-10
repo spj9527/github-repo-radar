@@ -1,0 +1,27 @@
+# 运行时产物，不要提交
+repo_watch/
+radar.contract.json
+radar.contract.md
+seen.json
+library/
+raw/
+周报_*.md
+index.md
+index.jsonl
+
+# 密钥
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

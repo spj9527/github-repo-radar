@@ -1,0 +1,27 @@
+name: validate-skill
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: 官方规范校验（skills-ref）
+        run: uvx --from skills-ref agentskills validate .
+
+      - name: 零依赖自检脚本
+        run: python3 scripts/validate_skill.py .
+
+      - name: 脚本冒烟测试
+        run: |
+          python3 scripts/repo_radar.py --help
+          python3 scripts/library.py --help
+          python3 scripts/contract.py --help
