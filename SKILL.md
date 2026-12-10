@@ -4,7 +4,7 @@ description: "Use when 要做 GitHub 项目雷达/周报，定期扫新项目去
 license: MIT
 compatibility: "Python 3.8+ 且能访问 api.github.com。未配 GITHUB_TOKEN 时额度仅 60 次/小时（一期常不够），配置只读 token 后为 5000 次/小时。无 GPU、无第三方包依赖。"
 metadata:
-  author: zongguan-hermes
+  author: spj9527
   version: "1.2.0"
   platforms: "linux, macos, windows"
   tags: "github, radar, digest, cron, reusable"
