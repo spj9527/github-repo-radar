@@ -1,5 +1,9 @@
 # github-repo-radar
 
+![CI](https://github.com/spj9527/github-repo-radar/actions/workflows/validate.yml/badge.svg)
+![License](https://img.shields.io/github/license/spj9527/github-repo-radar)
+![Version](https://img.shields.io/github/v/tag/spj9527/github-repo-radar)
+
 > 一个会自己记笔记的 GitHub 项目雷达：按你关心的几个方向每周扫一遍，去重、核真实星数、打分，把有用的挑出来并沉淀成可检索的卡片库。
 >
 > A configurable weekly GitHub scout skill for AI agents — one contract file decides *what* to watch, the workflow and scripts stay fixed.
@@ -33,12 +37,14 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/<你的账号>/github-repo-radar.git
+git clone https://github.com/spj9527/github-repo-radar.git
 # 拷到你的智能体的技能目录
 cp -r github-repo-radar ~/.claude/skills/        # Claude Code
 cp -r github-repo-radar ~/.agents/skills/        # Codex / Antigravity / Gemini CLI / Copilot
 cp -r github-repo-radar <HERMES_HOME>/skills/    # Hermes
 ```
+
+> Windows 用户：也可以直接下载 [zip](https://github.com/spj9527/github-repo-radar/archive/refs/heads/main.zip) 解压，把整个 `github-repo-radar` 文件夹放进上面的技能目录。
 
 然后对它说一句：
 
