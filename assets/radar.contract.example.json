@@ -1,0 +1,152 @@
+{
+ "version": "1.2",
+ "state_dir": "./repo_watch",
+ "language": "zh",
+ "window_days": 14,
+ "max_items": 8,
+ "min_relevance": "medium",
+ "card_policy": "high_only",
+ "admission": {
+  "min_stars": 10,
+  "min_score": 8
+ },
+ "quota": {
+  "per_direction_floor": 1,
+  "by_weight": true
+ },
+ "time_gate": {
+  "enabled": false,
+  "rule": "工作日 09:00-11:59 / 14:00-17:59 只回 [SILENT] 并结束"
+ },
+ "audience": {
+  "who": "",
+  "hardware": "",
+  "jobs": [],
+  "already_have": [],
+  "avoid": []
+ },
+ "directions": [
+  {
+   "id": "comfyui",
+   "name": "ComfyUI 节点 / 工作流",
+   "want": "能在本机显卡上跑通的节点：视频接续、版画/线稿转绘、批量出图",
+   "avoid": "需要超大显存、要 Mac、核心功能要付费云 API",
+   "keywords": [
+    "comfyui"
+   ],
+   "queries": [
+    "comfyui created:>{since}",
+    "comfyui pushed:>{since7} stars:>50"
+   ],
+   "min_stars": 10,
+   "weight": 1,
+   "status": "on",
+   "note": "小视频与出图线的落点"
+  },
+  {
+   "id": "video-gen",
+   "name": "开源视频生成 / 首尾帧 / 一致性",
+   "want": "画面稳、能接首尾帧、显存友好的视频模型或推理框架",
+   "avoid": "需要多卡 / 80G 显存才跑得动",
+   "keywords": [
+    "video generation"
+   ],
+   "queries": [
+    "video generation created:>{since}",
+    "first last frame video created:>{since}"
+   ],
+   "min_stars": 10,
+   "weight": 1,
+   "status": "on",
+   "note": "小视频的模型底座"
+  },
+  {
+   "id": "video-auto",
+   "name": "视频创作自动化（分镜 / 字幕 / 配音 / 剪辑）",
+   "want": "从文案到成片的自动化：分镜、字幕、本地配音、自动剪辑",
+   "avoid": "全靠云端付费配音",
+   "keywords": [
+    "storyboard",
+    "分镜"
+   ],
+   "queries": [
+    "分镜 created:>{since}",
+    "storyboard created:>{since}"
+   ],
+   "min_stars": 10,
+   "weight": 0.6,
+   "status": "on",
+   "note": "最缺编剧/分镜这一环"
+  },
+  {
+   "id": "tender",
+   "name": "招投标 / 技术方案文档",
+   "want": "找标、读标、按评分点写技术标、Word 出件、废标检查",
+   "avoid": "只做标讯聚合却号称全能（找标和写标要分开看）",
+   "keywords": [
+    "投标",
+    "标书"
+   ],
+   "queries": [
+    "投标 created:>{since}",
+    "标书 created:>{since}"
+   ],
+   "min_stars": 10,
+   "weight": 1,
+   "status": "on",
+   "note": "现金流业务，星数普遍偏低"
+  },
+  {
+   "id": "ecom-wenchuang",
+   "name": "电商 / 文创图文与上架",
+   "want": "产品图批量处理、详情页生成、平台内容发布自动化",
+   "avoid": "强依赖付费图像 API、踩平台风控的批量操作",
+   "keywords": [
+    "小红书",
+    "ecommerce image"
+   ],
+   "queries": [
+    "小红书 created:>{since7}",
+    "ecommerce image created:>{since}"
+   ],
+   "min_stars": 10,
+   "weight": 0.6,
+   "status": "on",
+   "note": "上架图与内容运营"
+  },
+  {
+   "id": "local-rag",
+   "name": "本地记忆 / 知识库 / RAG",
+   "want": "纯本地、能离线、比自己现在这套更省事的记忆或检索方案",
+   "avoid": "必须 Docker + 大数据库才有价值的重方案",
+   "keywords": [
+    "agent memory",
+    "local rag"
+   ],
+   "queries": [
+    "agent memory created:>{since}",
+    "local rag created:>{since}"
+   ],
+   "min_stars": 10,
+   "weight": 0.3,
+   "status": "on",
+   "note": "只在明显更省事时才推"
+  }
+ ],
+ "scoring": {
+  "high": ">=8",
+  "medium": "5-7",
+  "drop": "<5"
+ },
+ "low_star_flag": {
+  "enabled": true,
+  "min": 10,
+  "max": 29,
+  "label": "低星小众（未验证是否有人用）"
+ },
+ "output": {
+  "archive": "<state_dir>/周报_<YYYY-MM-DD>.md",
+  "mirror": "<state_dir>/radar.contract.md"
+ },
+ "_comment": "契约模板（1.2）。换人只改这个文件对应内容：要么走首轮对话，要么改这里再 mirror。{since}/{since7} 由每期日期替换。"
+}
